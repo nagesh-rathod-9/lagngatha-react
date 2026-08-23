@@ -1,5 +1,8 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
+import { PublicLayout } from '@/components/site/PublicLayout'
+import HomePage from '@/pages/HomePage'
+import LocationPage from '@/pages/LocationPage'
 import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { BillingPage } from '@/pages/billing/BillingPage'
 import { ContactsPage } from '@/pages/crm/ContactsPage'
@@ -19,17 +22,18 @@ import AdminWhyUsSection from './pages/Crud/AdminWhyUsSection'
 import AdminPricingSection from './pages/Crud/AdminPricingSection'
 import AdminAboutSection from './pages/Crud/AdminAboutSection'
 import AdminTeamSection from './pages/Crud/AdminTeamSection'
-import PublicSite from './pages/PublicSite'
 import Insights from './components/site/Insights'
 
 export default function App() {
   return (
     <Routes>
-
       {/* Public Site */}
-      <Route path="/insights" element={<Insights />} />
-
-      <Route path="/*" element={<PublicSite />} />
+      <Route element={<PublicLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="insights" element={<Insights />} />
+        <Route path="wedding-photographer-:citySlug" element={<LocationPage />} />
+        <Route path="pre-wedding-photographer-:citySlug" element={<LocationPage />} />
+      </Route>
 
       {/* Auth Routes */}
       <Route path="/sign-in" element={<SignInPage />} />
@@ -38,19 +42,13 @@ export default function App() {
 
       {/* Admin Routes */}
       <Route path="/admin" element={<Layout />}>
-
-        <Route
-          index
-          element={<Navigate to="/admin/dashboard" replace />}
-        />
-
+        <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="billing" element={<BillingPage />} />
         <Route path="crm/contacts" element={<ContactsPage />} />
         <Route path="ai/chat" element={<ChatPage />} />
         <Route path="contact-form" element={<AdminInquiries />} />
         <Route path="calender" element={<DayPlanCalendar />} />
-
         <Route path="hero-section" element={<AdminHeroSection />} />
         <Route path="feature-stories" element={<AdminFeaturedStories />} />
         <Route path="gallery" element={<AdminGallerySection />} />
@@ -58,13 +56,13 @@ export default function App() {
         <Route path="pricing" element={<AdminPricingSection />} />
         <Route path="about" element={<AdminAboutSection />} />
         <Route path="team" element={<AdminTeamSection />} />
-
         <Route path="settings" element={<SettingsPage />} />
         <Route path="help" element={<HelpPage />} />
         <Route path="components" element={<ComponentsPage />} />
-
       </Route>
 
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
