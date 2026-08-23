@@ -30,10 +30,10 @@ export default function App() {
       {/* Public Site */}
       <Route element={<PublicLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="insights" element={<Insights />} />
         <Route path="wedding-photographer-:citySlug" element={<LocationPage />} />
         <Route path="pre-wedding-photographer-:citySlug" element={<LocationPage />} />
       </Route>
+        <Route path="insights" element={<Insights />} />
 
       {/* Auth Routes */}
       <Route path="/sign-in" element={<SignInPage />} />
